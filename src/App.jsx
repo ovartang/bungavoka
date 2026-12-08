@@ -602,7 +602,18 @@ const speakEnglish = (text) => {
       {activeTab === 'practice' && (
         <main className="main-content">
           <div className="mascot-card">
-            <div className="mascot-avatar">🥐</div>
+            <div className="mascot-avatar">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path
+      d="M4 12C4 8.5 7.8 6 12.5 6C15.6 6 18 7.3 19.3 9L22 7.2V16.8L19.3 15C18 16.7 15.6 18 12.5 18C7.8 18 4 15.5 4 12Z"
+      fill="#E8E0FF"
+      stroke="#6C5CE7"
+      strokeWidth="1.6"
+      strokeLinejoin="round"
+    />
+    <circle cx="8.2" cy="10.8" r="1.1" fill="#4C3BCF" />
+  </svg>
+</div>
             <div className="mascot-bubble">
               {!result
                 ? '뜻만 통하면 OK! 편하게 말해봐요.'
