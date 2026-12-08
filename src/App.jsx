@@ -1,75 +1,74 @@
 import { useState, useEffect, useMemo } from 'react';
 
 const DEFAULT_SENTENCES = [
-  // [청크 1] I'm kind of swamped with ~ (~ 때문에 정신없이 바빠)
-  { id: 1, situation: '업무·일정', ko: '이번 주에 할 일이 쌓여서 정신없이 바빠.', native: "I'm kind of swamped with work this week.", keywords: ['swamped', 'work', 'week'], isCustom: false },
-  { id: 2, situation: '업무·일정', ko: '밀린 일 처리하느라 지금 진짜 정신없어.', native: "I'm kind of swamped catching up on things right now.", keywords: ['swamped', 'catching', 'things'], isCustom: false },
-  { id: 3, situation: '약속 거절', ko: '이번 주말엔 개인적인 용무가 겹쳐서 좀 바쁠 것 같아.', native: "I'm kind of swamped with personal stuff this weekend.", keywords: ['swamped', 'personal', 'stuff', 'weekend'], isCustom: false },
-  { id: 4, situation: '업무·일정', ko: '오늘 마감일이라 하루 종일 꼼짝 못 할 것 같아.', native: "I'm kind of swamped with deadlines all day today.", keywords: ['swamped', 'deadlines', 'today'], isCustom: false },
-  { id: 5, situation: '대화 양해', ko: '요즘 이사 준비 때문에 정신이 하나도 없어.', native: "I'm kind of swamped getting ready for my move lately.", keywords: ['swamped', 'ready', 'move'], isCustom: false },
+   // [그룹 1] 아이디어·일정 (come up with / put together / work / keep posted / move)
+  { id: 1, situation: '아이디어', ko: '걔 생일 아이디어 뭐 좀 생각해 봤어?', native: 'Did you come up with any ideas for her birthday?', keywords: ['come', 'up', 'ideas', 'birthday'], isCustom: false },
+  { id: 2, situation: '여행 계획', ko: '우리가 가볼 만한 곳 목록을 만들어 봤어.', native: 'I put together a list of places we can visit.', keywords: ['put', 'together', 'list', 'places'], isCustom: false },
+  { id: 3, situation: '약속 잡기', ko: '7시 괜찮아?', native: "Does 7 o'clock work for you?", keywords: ['7', 'work', 'you'], isCustom: false },
+  { id: 4, situation: '근황 공유', ko: '면접 어떻게 되는지 계속 알려줘.', native: 'Keep me posted on your job interview.', keywords: ['keep', 'posted', 'job', 'interview'], isCustom: false },
+  { id: 5, situation: '일정 조율', ko: '저녁 약속 금요일로 옮겨도 될까?', native: 'Can we move our dinner to Friday?', keywords: ['move', 'dinner', 'friday'], isCustom: false },
+  // [그룹 2] 부탁·해결 (pick up / let know / at the latest / figure out / ballpark figure)
+  { id: 6, situation: '부탁', ko: '집에 오는 길에 우유 좀 사다 줄래?', native: 'Can you pick up some milk on your way home?', keywords: ['pick', 'up', 'milk', 'way', 'home'], isCustom: false },
+  { id: 7, situation: '연락', ko: '도착하면 알려줘.', native: 'Let me know when you get there.', keywords: ['let', 'know', 'get', 'there'], isCustom: false },
+  { id: 8, situation: '시간 약속', ko: '늦어도 10시까지는 돌아올게.', native: "I'll be back by 10 at the latest.", keywords: ['back', '10', 'latest'], isCustom: false },
+  { id: 9, situation: '문제 해결', ko: '이 앱 어떻게 쓰는지 모르겠어.', native: "I can't figure out how to use this app.", keywords: ['figure', 'out', 'use', 'app'], isCustom: false },
+  { id: 10, situation: '비용·예산', ko: '수리비가 대략 얼마쯤 될까요?', native: 'Can you give me a ballpark figure for the repairs?', keywords: ['ballpark', 'figure', 'repairs'], isCustom: false },
 
-  // [청크 2] It completely slipped my mind ~ (~를 완전히 깜빡했어)
-  { id: 6, situation: '실수·사과', ko: '아 미안, 답장한다는 걸 완전히 깜빡했네.', native: 'Sorry, it completely slipped my mind to text you back.', keywords: ['slipped', 'mind', 'text', 'back'], isCustom: false },
-  { id: 7, situation: '실수·사과', ko: '오늘 회의 시간 바뀐 걸 머릿속에서 싹 잊고 있었어.', native: 'It completely slipped my mind that the meeting got moved.', keywords: ['slipped', 'mind', 'meeting', 'moved'], isCustom: false },
-  { id: 8, situation: '일상 실수', ko: '우산 챙겨 나온다는 걸 완전히 깜빡했네.', native: 'It completely slipped my mind to grab an umbrella.', keywords: ['slipped', 'mind', 'grab', 'umbrella'], isCustom: false },
-  { id: 9, situation: '실수·사과', ko: '그 사람 생일이라는 걸 까맣게 잊고 있었어.', native: "It completely slipped my mind that it's his birthday today.", keywords: ['slipped', 'mind', 'birthday'], isCustom: false },
-  { id: 10, situation: '업무 실수', ko: '첨부파일 넣는다는 걸 완전히 잊어버렸네요.', native: 'It completely slipped my mind to attach the file.', keywords: ['slipped', 'mind', 'attach', 'file'], isCustom: false },
+  // [그룹 3] 감정·일상 (be stuck / I want to say / I mean it / grab / company)
+  { id: 11, situation: '상황 설명', ko: '눈 때문에 공항에 발이 묶였어.', native: "I'm stuck at the airport because of the snow.", keywords: ['stuck', 'airport', 'snow'], isCustom: false },
+  { id: 12, situation: '마음 표현', ko: '네가 정말 자랑스럽다고 말하고 싶어.', native: "I want to say I'm really proud of you.", keywords: ['want', 'say', 'proud'], isCustom: false },
+  { id: 13, situation: '마음 표현', ko: '언제든 전화해. 진심이야.', native: 'Call me anytime. I mean it.', keywords: ['call', 'anytime', 'mean'], isCustom: false },
+  { id: 14, situation: '약속 제안', ko: '퇴근하고 간단히 뭐 먹을래?', native: 'Do you want to grab a bite after work?', keywords: ['grab', 'bite', 'after', 'work'], isCustom: false },
+  { id: 15, situation: '감사 인사', ko: '같이 있어 줘서 고마워.', native: 'Thanks for keeping me company.', keywords: ['thanks', 'keeping', 'company'], isCustom: false },
 
-  // [청크 3] Let me ~ and get back to you (내가 ~해보고 다시 연락줄게)
-  { id: 11, situation: '일정 조율', ko: '내 일정 한번 확인해 보고 다시 연락줄게.', native: 'Let me check my schedule and get back to you.', keywords: ['check', 'schedule', 'back'], isCustom: false },
-  { id: 12, situation: '결정 보류', ko: '조금만 더 생각해 보고 다시 알려줄게.', native: 'Let me think it over and get back to you.', keywords: ['think', 'over', 'back'], isCustom: false },
-  { id: 13, situation: '의견 조율', ko: '다른 사람들한테도 물어보고 다시 연락드릴게요.', native: 'Let me ask around and get back to you.', keywords: ['ask', 'around', 'back'], isCustom: false },
-  { id: 14, situation: '업무 응대', ko: '자세한 내용 파악해 보고 바로 회신드릴게요.', native: 'Let me look into the details and get back to you.', keywords: ['look', 'details', 'back'], isCustom: false },
-  { id: 15, situation: '비용·예산', ko: '계산 한번 두드려 보고 다시 얘기해 줄게.', native: 'Let me run the numbers and get back to you.', keywords: ['run', 'numbers', 'back'], isCustom: false },
+  // [그룹 4] 전화 시작 (after work / good time / bad time / so late / so early)
+  { id: 16, situation: '직장·연락', ko: '퇴근하고 전화할게.', native: "I'll call you after work.", keywords: ['call', 'after', 'work'], isCustom: false },
+  { id: 17, situation: '전화 시작', ko: '지금 뭐 좀 물어봐도 괜찮아?', native: 'Is this a good time to ask you something?', keywords: ['good', 'time', 'ask', 'something'], isCustom: false },
+  { id: 18, situation: '전화 시작', ko: '바쁜 것 같네. 지금 통화하기 곤란해?', native: 'You sound busy. Did I catch you at a bad time?', keywords: ['sound', 'busy', 'catch', 'bad', 'time'], isCustom: false },
+  { id: 19, situation: '전화 예절', ko: '늦게 전화해서 미안한데, 중요한 일이야.', native: "Sorry to call so late, but it's important.", keywords: ['sorry', 'call', 'late', 'important'], isCustom: false },
+  { id: 20, situation: '전화 예절', ko: '일찍 전화해서 미안해. 나 때문에 깼어?', native: 'Sorry to call so early. Did I wake you up?', keywords: ['sorry', 'call', 'early', 'wake'], isCustom: false },
 
-  // [청크 4] I'm running ~ behind / late (~정도 늦고 있어)
-  { id: 16, situation: '지각 연락', ko: '차가 너무 막혀서 15분 정도 늦을 것 같아.', native: "I'm running about 15 minutes behind because of traffic.", keywords: ['running', '15', 'minutes', 'behind', 'traffic'], isCustom: false },
-  { id: 17, situation: '지각 연락', ko: '방금 출발해서 조금 늦을 것 같아, 먼저 들어가 있어.', native: "I'm running a little late, so go ahead without me.", keywords: ['running', 'late', 'ahead'], isCustom: false },
-  { id: 18, situation: '업무 지연', ko: '예상보다 일이 길어져서 일정이 조금 밀리고 있어.', native: "I'm running a bit behind schedule today.", keywords: ['running', 'behind', 'schedule'], isCustom: false },
-  { id: 19, situation: '지각 연락', ko: '지하철을 놓쳐서 10분쯤 늦을 것 같아 미안해.', native: "Sorry, I missed my train so I'm running 10 minutes late.", keywords: ['missed', 'train', 'running', 'late'], isCustom: false },
-  { id: 20, situation: '지각 연락', ko: '거의 다 왔는데 주차할 데 찾느라 5분만 늦을게.', native: "I'm almost there, just running five minutes behind looking for parking.", keywords: ['almost', 'running', 'minutes', 'parking'], isCustom: false },
+  // [그룹 5] 전화 응대 (who's calling / regarding / owe this pleasure / at the moment / hear from)
+  { id: 21, situation: '전화 응대', ko: '네, 연결해 드릴게요. 누구시라고 전해 드릴까요?', native: "Sure, I can transfer you. May I ask who's calling?", keywords: ['transfer', 'may', 'ask', 'calling'], isCustom: false },
+  { id: 22, situation: '전화 응대', ko: '지금 자리에 안 계신데, 무슨 일 때문인지 여쭤봐도 될까요?', native: "He's not here right now. May I ask what this is regarding?", keywords: ['not', 'here', 'ask', 'regarding'], isCustom: false },
+  { id: 23, situation: '반가운 인사', ko: '이게 누구야! 어쩐 일로 오셨어?', native: "Well, look who's here! To what do I owe this pleasure?", keywords: ['look', 'here', 'owe', 'pleasure'], isCustom: false },
+  { id: 24, situation: '현재 상황', ko: '지금은 이직 생각이 없어.', native: "I'm not looking for a new job at the moment.", keywords: ['not', 'looking', 'new', 'job', 'moment'], isCustom: false },
+  { id: 25, situation: '업무 문의', ko: '결과는 언제쯤 연락받을 수 있을까요?', native: 'When can I expect to hear from you about the results?', keywords: ['expect', 'hear', 'results'], isCustom: false },
 
-  // [청크 5] I'm up for ~ / I'm down for ~ (~하는 거 완전 좋지 / 콜이야)
-  { id: 21, situation: '메뉴 선택', ko: '난 아무거나 다 좋아, 네가 먹고 싶은 걸로 하자.', native: "I'm up for anything, whatever you're craving.", keywords: ['up', 'anything', 'whatever', 'craving'], isCustom: false },
-  { id: 22, situation: '약속 제안', ko: '저녁 먹고 가볍게 한잔하는 거 난 완전 좋지.', native: "I'm totally down for grabbing a drink after dinner.", keywords: ['down', 'grabbing', 'drink', 'dinner'], isCustom: false },
-  { id: 23, situation: '주말 계획', ko: '주말에 근교로 드라이브 가는 거 너무 좋지.', native: "I'm definitely up for a weekend road trip.", keywords: ['up', 'weekend', 'road', 'trip'], isCustom: false },
-  { id: 24, situation: '새로운 시도', ko: '새로 생긴 그 식당 가보는 거 난 찬성이야.', native: "I'm down to try out that new place.", keywords: ['down', 'try', 'new', 'place'], isCustom: false },
-  { id: 25, situation: '휴식 제안', ko: '잠깐 바람 쐬러 나가는 거 완전 좋지.', native: "I'm always up for getting some fresh air.", keywords: ['up', 'fresh', 'air'], isCustom: false },
+  // [그룹 6] 업무 마무리 (be in touch / ASAP / hesitate / feel free / nice talking)
+  { id: 26, situation: '업무 응대', ko: '곧 담당자가 연락드릴 거예요.', native: 'Someone will be in touch with you shortly.', keywords: ['someone', 'touch', 'shortly'], isCustom: false },
+  { id: 27, situation: '답장 요청', ko: '최대한 빨리 답장 줄래?', native: 'Can you text me back ASAP?', keywords: ['text', 'back', 'asap'], isCustom: false },
+  { id: 28, situation: '도움 제안', ko: '도움 필요하면 망설이지 말고 말해.', native: "Don't hesitate to ask if you need help.", keywords: ['hesitate', 'ask', 'need', 'help'], isCustom: false },
+  { id: 29, situation: '손님 맞이', ko: '간식 편하게 갖다 드세요.', native: 'Feel free to help yourself to some snacks.', keywords: ['feel', 'free', 'help', 'yourself', 'snacks'], isCustom: false },
+  { id: 30, situation: '작별 인사', ko: '얘기 즐거웠어. 좋은 하루 보내!', native: 'It was nice talking to you. Have a good one!', keywords: ['nice', 'talking', 'good', 'one'], isCustom: false },
 
-  // [청크 6] I'm not really in the mood for ~ (~할 기분이 아니야)
-  { id: 26, situation: '거절·취향', ko: '오늘은 왠지 매운 음식은 별로 안 당기네.', native: "I'm not really in the mood for spicy food today.", keywords: ['not', 'mood', 'spicy', 'food'], isCustom: false },
-  { id: 27, situation: '약속 거절', ko: '오늘따라 사람 많은 데 갈 기분이 아니야.', native: "I'm not really in the mood for a crowded place tonight.", keywords: ['not', 'mood', 'crowded', 'place'], isCustom: false },
-  { id: 28, situation: '컨디션', ko: '지금은 진지한 얘기 나눌 기분이 좀 아니야.', native: "I'm not really in the mood for a serious talk right now.", keywords: ['not', 'mood', 'serious', 'talk'], isCustom: false },
-  { id: 29, situation: '일상·휴식', ko: '오늘은 요리할 기분이 아니라서 그냥 시켜 먹으려고.', native: "I'm not really in the mood to cook, so let's order in.", keywords: ['not', 'mood', 'cook', 'order'], isCustom: false },
-  { id: 30, situation: '영화·여가', ko: '무거운 영화 말고 그냥 가볍게 웃을 수 있는 게 보고 싶어.', native: "I'm not really in the mood for anything too heavy.", keywords: ['not', 'mood', 'anything', 'heavy'], isCustom: false },
+  // [그룹 7] 친목·의견 (you're the best / catch up / get together / find / doable)
+  { id: 31, situation: '감사 인사', ko: '내 케이크 남겨둔 거야? 역시 너밖에 없어!', native: "You saved me some cake? You're the best!", keywords: ['saved', 'cake', 'best'], isCustom: false },
+  { id: 32, situation: '오랜만 인사', ko: '진짜 오랜만이다! 밀린 얘기 좀 해야지.', native: "It's been ages! We need to catch up.", keywords: ['ages', 'need', 'catch', 'up'], isCustom: false },
+  { id: 33, situation: '약속 제안', ko: '연휴에 한번 모이자.', native: "Let's get together over the holidays.", keywords: ['get', 'together', 'holidays'], isCustom: false },
+  { id: 34, situation: '영어 공부', ko: '요즘 영어 말하기가 정말 재밌어.', native: 'I find English speaking really fun these days.', keywords: ['find', 'english', 'speaking', 'fun'], isCustom: false },
+  { id: 35, situation: '업무·일정', ko: '일정이 빠듯하지만 할 만해.', native: "It's a tight schedule, but it's doable.", keywords: ['tight', 'schedule', 'doable'], isCustom: false },
 
-  // [청크 7] It turns out (that) ~ (알고 보니 ~하더라)
-  { id: 31, situation: '뜻밖의 사실', ko: '알고 보니 우리가 같은 동네에 살고 있더라.', native: 'It turns out we actually live in the same neighborhood.', keywords: ['turns', 'out', 'live', 'same', 'neighborhood'], isCustom: false },
-  { id: 32, situation: '문제 해결', ko: '알고 보니 그냥 케이블이 헐거웠던 거더라.', native: 'It turns out the cable was just loose.', keywords: ['turns', 'out', 'cable', 'loose'], isCustom: false },
-  { id: 33, situation: '오해 풀림', ko: '알고 보니 내 걱정이 기우였더라고.', native: 'It turns out I was worrying for nothing.', keywords: ['turns', 'out', 'worrying', 'nothing'], isCustom: false },
-  { id: 34, situation: '사람 관계', ko: '알고 보니 그 사람도 내 친구를 알고 있더라.', native: 'It turns out he knows my friend from college.', keywords: ['turns', 'out', 'knows', 'friend'], isCustom: false },
-  { id: 35, situation: '일정 변경', ko: '알고 보니 오늘 그 가게 휴무일이더라.', native: 'It turns out the place is closed on Mondays.', keywords: ['turns', 'out', 'place', 'closed'], isCustom: false },
+  // [그룹 8] 안부·해명 (at all / in the middle of / didn't mean to / go / wait)
+  { id: 36, situation: '안부·걱정', ko: '어젯밤에 잠은 좀 잤어?', native: 'Did you sleep at all last night?', keywords: ['sleep', 'at', 'all', 'last', 'night'], isCustom: false },
+  { id: 37, situation: '통화 양해', ko: '나 한창 요리 중이야. 다시 전화해도 돼?', native: "I'm in the middle of cooking. Can I call you back?", keywords: ['middle', 'cooking', 'call', 'back'], isCustom: false },
+  { id: 38, situation: '사과·해명', ko: '네 마음 상하게 하려던 건 아니었어.', native: "I didn't mean to hurt your feelings.", keywords: ['didnt', 'mean', 'hurt', 'feelings'], isCustom: false },
+  { id: 39, situation: '안부 질문', ko: '데이트 어땠어?', native: 'How did your date go?', keywords: ['how', 'date', 'go'], isCustom: false },
+  { id: 40, situation: '긴급 상황', ko: '이건 미룰 수 없어. 지금 얘기해야 해.', native: "This can't wait. We need to talk now.", keywords: ['cant', 'wait', 'talk', 'now'], isCustom: false },
 
-  // [청크 8] I'm having a hard time ~ing (~하는 데 애를 먹고 있어 / 힘들어)
-  { id: 36, situation: '고충 토로', ko: '요즘 잠을 제대로 못 자서 컨디션 조절이 힘드네.', native: "I'm having a hard time sleeping well lately.", keywords: ['having', 'hard', 'time', 'sleeping'], isCustom: false },
-  { id: 37, situation: '업무·집중', ko: '주변이 너무 시끄러워서 일에 집중하기가 힘드네.', native: "I'm having a hard time focusing with all this noise.", keywords: ['having', 'hard', 'time', 'focusing', 'noise'], isCustom: false },
-  { id: 38, situation: '의사 결정', ko: '둘 다 좋아 보여서 하나를 고르기가 힘드네.', native: "I'm having a hard time deciding between the two.", keywords: ['having', 'hard', 'time', 'deciding'], isCustom: false },
-  { id: 39, situation: '이해·소통', ko: '그 사람이 왜 그렇게 반응했는지 솔직히 이해가 안 가.', native: "I'm having a hard time understanding why he reacted like that.", keywords: ['having', 'hard', 'time', 'understanding', 'reacted'], isCustom: false },
-  { id: 40, situation: '영어 공부', ko: '원어민들이 빠르게 말할 때 따라잡기가 쉽지 않네.', native: "I'm having a hard time keeping up when they speak fast.", keywords: ['having', 'hard', 'time', 'keeping', 'fast'], isCustom: false },
+  // [그룹 9] go와 get (go over / go through / go with / get)
+  { id: 41, situation: '업무 검토', ko: '계획 한 번만 더 검토할까?', native: 'Can we go over the plan one more time?', keywords: ['go', 'over', 'plan', 'more', 'time'], isCustom: false },
+  { id: 42, situation: '걱정·위로', ko: '걔 지금 힘든 시기를 겪고 있어.', native: "She's going through a tough time right now.", keywords: ['going', 'through', 'tough', 'time'], isCustom: false },
+  { id: 43, situation: '선택', ko: '파란색으로 할게.', native: "I think I'll go with the blue one.", keywords: ['go', 'with', 'blue', 'one'], isCustom: false },
+  { id: 44, situation: '손님 맞이', ko: '마실 것 좀 갖다 줄까?', native: 'Can I get you something to drink?', keywords: ['get', 'something', 'drink'], isCustom: false },
+  { id: 45, situation: '날씨', ko: '밖이 점점 추워지고 있어.', native: "It's getting cold outside.", keywords: ['getting', 'cold', 'outside'], isCustom: false },
 
-  // [청크 9] That makes total sense / It makes sense to ~ (완전 이해돼 / ~하는 게 말이 되네)
-  { id: 41, situation: '깊은 공감', ko: '네 설명을 듣고 나니까 이제야 앞뒤가 딱 맞네.', native: 'That makes total sense now that you explain it.', keywords: ['makes', 'total', 'sense', 'explain'], isCustom: false },
-  { id: 42, situation: '판단·조언', ko: '지금 당장은 무리하지 않는 게 합리적이지.', native: 'It makes sense not to push yourself too hard right now.', keywords: ['makes', 'sense', 'push', 'hard'], isCustom: false },
-  { id: 43, situation: '납득·동의', ko: '그렇게 생각할 만도 하지, 충분히 이해가 가.', native: 'That makes complete sense, I get where you are coming from.', keywords: ['makes', 'sense', 'get', 'coming'], isCustom: false },
-  { id: 44, situation: '일정 조율', ko: '출퇴근 시간 피해서 만나는 게 훨씬 낫겠다.', native: 'It makes sense to meet up after rush hour.', keywords: ['makes', 'sense', 'meet', 'rush', 'hour'], isCustom: false },
-  { id: 45, situation: '쇼핑·소비', ko: '조금 더 보태서 좋은 걸로 사는 게 이득이지.', native: 'It makes sense to spend a little more for better quality.', keywords: ['makes', 'sense', 'spend', 'quality'], isCustom: false },
-
-  // [청크 10] I didn't mean to ~ (일부러 ~하려던 건 아니었어)
-  { id: 46, situation: '사과·해명', ko: '기분 나쁘게 하려던 건 아니었어, 오해하지 마.', native: "I didn't mean to offend you, don't take it the wrong way.", keywords: ['didnt', 'mean', 'offend', 'wrong', 'way'], isCustom: false },
-  { id: 47, situation: '사과·해명', ko: '말 허리를 자르려던 건 아니었는데 미안해.', native: "Sorry, I didn't mean to cut you off.", keywords: ['didnt', 'mean', 'cut', 'off'], isCustom: false },
-  { id: 48, situation: '실수 해명', ko: '이렇게 오래 걸리게 하려던 건 아니었어.', native: "I didn't mean to keep you waiting this long.", keywords: ['didnt', 'mean', 'keep', 'waiting'], isCustom: false },
-  { id: 49, situation: '부담 덜어주기', ko: '너한테 부담을 주려던 의도는 전혀 아니었어.', native: "I didn't mean to put any pressure on you.", keywords: ['didnt', 'mean', 'put', 'pressure'], isCustom: false },
-  { id: 50, situation: '실수 해명', ko: '비밀을 누설하려던 건 아니었는데 입이 헛나왔네.', native: "I didn't mean to spoil the surprise.", keywords: ['didnt', 'mean', 'spoil', 'surprise'], isCustom: false },
+  // [그룹 10] get 활용·휴식 (get / get 사람 to / take a break)
+  { id: 46, situation: '출근', ko: '회사에 몇 시에 도착했어?', native: 'What time did you get to work?', keywords: ['what', 'time', 'get', 'work'], isCustom: false },
+  { id: 47, situation: '이해·소통', ko: '그 농담이 이해가 안 가.', native: "I don't get the joke.", keywords: ['dont', 'get', 'joke'], isCustom: false },
+  { id: 48, situation: '가족·설득', ko: '드디어 아빠가 운동하시게 만들었어.', native: 'I finally got my dad to exercise.', keywords: ['finally', 'got', 'dad', 'exercise'], isCustom: false },
+  { id: 49, situation: '연락 확인', ko: '내 메시지 받았어?', native: 'Did you get my message?', keywords: ['get', 'my', 'message'], isCustom: false },
+  { id: 50, situation: '휴식', ko: '몇 시간째 공부했더니 좀 쉬어야겠어.', native: "I've been studying for hours. I need to take a break.", keywords: ['studying', 'hours', 'take', 'break'], isCustom: false },
 
   // [청크 11] I'm not sure if ~ / whether ~ (~인지 잘 모르겠어)
   { id: 51, situation: '일정 불확실', ko: '이번 주 금요일에 시간을 낼 수 있을지 아직 확실치 않아.', native: "I'm not sure if I can make it this Friday.", keywords: ['not', 'sure', 'make', 'friday'], isCustom: false },
