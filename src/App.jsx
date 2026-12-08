@@ -571,7 +571,7 @@ const speakEnglish = (text) => {
     <div className="app-container">
       <header className="header">
         <div className="header-top">
-          <div className="app-title">🐟 붕어빵보카</div>
+          <div className="app-title">🥐 붕어빵보카</div>
           <div className="progress-badge">
             {safeIndex + 1} / {allSentences.length}문장
           </div>
@@ -602,7 +602,7 @@ const speakEnglish = (text) => {
       {activeTab === 'practice' && (
         <main className="main-content">
           <div className="mascot-card">
-            <div className="mascot-avatar">🐟</div>
+            <div className="mascot-avatar">🥐</div>
             <div className="mascot-bubble">
               {!result
                 ? '뜻만 통하면 OK! 편하게 말해봐요.'
