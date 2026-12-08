@@ -394,13 +394,31 @@ export default function App() {
   const safeIndex = allSentences.length > 0 ? currentIndex % allSentences.length : 0;
   const currentSentence = allSentences[safeIndex];
 
-  const speakEnglish = (text) => {
-    window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'en-US';
-    utterance.rate = 0.95;
+const speakEnglish = (text) => {
+  if (!('speechSynthesis' in window)) {
+    alert('이 브라우저는 음성 읽기를 지원하지 않습니다.');
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = 'en-US';
+  utterance.rate = 0.95;
+
+  const voices = window.speechSynthesis.getVoices();
+  const enVoice =
+    voices.find((v) => v.lang === 'en-US') ||
+    voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+
+  if (enVoice) {
+    utterance.voice = enVoice;
+  }
+
+  setTimeout(() => {
     window.speechSynthesis.speak(utterance);
-  };
+  }, 50);
+};
 
   const evaluateSpeech = (transcript) => {
     const cleanUser = transcript.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
