@@ -66,7 +66,7 @@ const DEFAULT_SENTENCES = [
   { id: 59, situation: '호평 전달', ko: '다들 네 얘기 좋게 하시더라.', native: 'Everyone speaks highly of you.', keywords: ['speaks', 'highly'] },
   { id: 60, situation: '찰떡 어울림', ko: '그거 너랑 진짜 잘 어울린다.', native: 'It suits you well.', keywords: ['suits', 'well'] },
   { id: 61, situation: '자연스러운 호감', ko: '그 셔츠 색깔 참 예쁘다.', native: 'I like your shirt.', keywords: ['like', 'shirt'] },
-  { id: 62, situation: '조심스러운 질문', ko: '실례가 안 된다면 무슨 일 하세요?', native: 'If you don't mind me asking, what do you do?', keywords: ['mind', 'asking'] },
+  { id: 62, situation: '조심스러운 질문', ko: '실례가 안 된다면 무슨 일 하세요?', native: "If you don't mind me asking, what do you do?", keywords: ['mind', 'asking'] },
   { id: 63, situation: '하루 안부', ko: '오늘 하루 어땠어?', native: 'How was your day?', keywords: ['how', 'day'] },
   { id: 64, situation: '평범한 근황', ko: '뭐 늘 똑같지.', native: 'Same old, same old.', keywords: ['same', 'old'] },
   { id: 65, situation: '선약 있음', ko: '그날은 이미 약속이 있어.', native: 'I already have plans.', keywords: ['have', 'plans'] },
@@ -108,7 +108,7 @@ const DEFAULT_SENTENCES = [
 
   // [101~150] 소통 예절·이메일·변화·결정·바쁨
   { id: 101, situation: '확인 기회 묻기', ko: '혹시 내 메시지 확인해 볼 시간 있었어?', native: 'Did you get a chance to check my message?', keywords: ['chance'] },
-  { id: 102, situation: '사적 질문 양해', ko: '여쭤봐도 될지 모르겠지만 결혼하셨어요?', native: 'If you don't mind me asking, are you married?', keywords: ['mind', 'asking'] },
+  { id: 102, situation: '사적 질문 양해', ko: '여쭤봐도 될지 모르겠지만 결혼하셨어요?', native: "If you don't mind me asking, are you married?", keywords: ['mind', 'asking'] },
   { id: 103, situation: '정중한 이의', ko: '죄송하지만 이건 좀 아닌 것 같아요.', native: "With all due respect, this doesn't feel right.", keywords: ['due', 'respect'] },
   { id: 104, situation: '가능한 요청', ko: '가능하면 조용한 자리로 부탁드려요.', native: 'Can I get a quiet seat if possible?', keywords: ['if', 'possible'] },
   { id: 105, situation: '조심스러운 문의', ko: '오늘 저녁에 시간 되시는지 궁금했어요.', native: 'I was wondering if you were free tonight.', keywords: ['wondering'] },
