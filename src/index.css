@@ -1,14 +1,14 @@
 :root {
-  --bg-color: #F4F5F9;
-  --card-bg: #FFFFFF;
-  --primary: #7C5CFA;
-  --primary-dark: #6344E5;
-  --primary-soft: #EFEBFD;
-  --text-main: #1E1E24;
-  --text-sub: #76788A;
-  --success: #22C55E;
-  --success-bg: #DCFCE7;
-  --warning: #F59E0B;
+  --bg-color: #F6F1E9;
+  --card-bg: #FFFDF9;
+  --primary: #C47A36;
+  --primary-dark: #9B5A20;
+  --primary-soft: #F9EAD8;
+  --text-main: #3A291E;
+  --text-sub: #7A6250;
+  --success: #2F855A;
+  --success-bg: #E3F4EA;
+  --warning: #C87D32;
 }
 
 * {
@@ -19,7 +19,7 @@
 }
 
 body {
-  background-color: #E8EAF2;
+  background-color: #ECE4D8;
   color: var(--text-main);
   display: flex;
   justify-content: center;
@@ -36,7 +36,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 20px 50px rgba(74, 48, 24, 0.1);
   position: relative;
   overflow-x: hidden;
 }
@@ -47,7 +47,7 @@ body {
   padding: 20px 24px 16px;
   border-bottom-left-radius: 28px;
   border-bottom-right-radius: 28px;
-  box-shadow: 0 4px 20px rgba(124, 92, 250, 0.06);
+  box-shadow: 0 4px 20px rgba(155, 90, 32, 0.07);
 }
 
 .header-top {
@@ -61,13 +61,13 @@ body {
   font-family: 'Nunito', 'Pretendard', sans-serif;
   font-size: 22px;
   font-weight: 900;
-  color: var(--primary);
+  color: var(--primary-dark);
   letter-spacing: -0.5px;
 }
 
 .progress-badge {
   background: var(--primary-soft);
-  color: var(--primary);
+  color: var(--primary-dark);
   font-weight: 800;
   font-size: 13px;
   padding: 6px 12px;
@@ -76,7 +76,7 @@ body {
 
 .nav-tabs {
   display: flex;
-  background: #F1F2F7;
+  background: #EFE7DA;
   padding: 4px;
   border-radius: 16px;
   gap: 4px;
@@ -97,8 +97,8 @@ body {
 
 .tab-btn.active {
   background: var(--card-bg);
-  color: var(--primary);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  color: var(--primary-dark);
+  box-shadow: 0 2px 8px rgba(74, 48, 24, 0.08);
 }
 
 /* 메인 컨텐츠 영역 */
@@ -110,35 +110,34 @@ body {
   gap: 16px;
 }
 
-/* 캐릭터 카드 */
 /* 캐릭터 카드 (슬림 버전) */
 .mascot-card {
-  background: linear-gradient(135deg, #F5F2FF 0%, #EAE4FF 100%);
+  background: linear-gradient(135deg, #FBF3E8 0%, #F2E2CC 100%);
   border-radius: 16px;
   padding: 9px 14px;
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid rgba(124, 92, 250, 0.12);
+  border: 1px solid rgba(196, 122, 54, 0.2);
 }
 
 .mascot-avatar {
   width: 34px;
   height: 34px;
-  background: #FFFFFF;
+  background: #FFFDF9;
   border-radius: 11px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 19px;
-  box-shadow: 0 3px 8px rgba(124, 92, 250, 0.12);
+  box-shadow: 0 3px 8px rgba(155, 90, 32, 0.12);
   flex-shrink: 0;
 }
 
 .mascot-bubble {
   font-size: 12.5px;
   line-height: 1.3;
-  color: #3A3552;
+  color: #4A3525;
   font-weight: 700;
   white-space: nowrap;
   overflow: hidden;
@@ -151,12 +150,13 @@ body {
   border-radius: 28px;
   padding: 28px 24px;
   text-align: center;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 24px rgba(74, 48, 24, 0.05);
+  border: 1px solid #EFE4D4;
 }
 
 .situation-tag {
   display: inline-block;
-  background: #F3F4F6;
+  background: #F4ECE0;
   color: var(--text-sub);
   font-size: 12px;
   font-weight: 700;
@@ -177,14 +177,14 @@ body {
 .mic-btn {
   width: 100%;
   background: var(--primary);
-  color: white;
+  color: #FFFDF9;
   border: none;
   border-radius: 22px;
   padding: 18px;
   font-size: 17px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 6px 0 var(--primary-dark), 0 12px 20px rgba(124, 92, 250, 0.25);
+  box-shadow: 0 6px 0 var(--primary-dark), 0 12px 20px rgba(155, 90, 32, 0.24);
   transition: transform 0.1s ease, box-shadow 0.1s ease;
   display: flex;
   align-items: center;
@@ -198,8 +198,8 @@ body {
 }
 
 .mic-btn.recording {
-  background: #EF4444;
-  box-shadow: 0 6px 0 #DC2626, 0 12px 20px rgba(239, 68, 68, 0.25);
+  background: #D9534F;
+  box-shadow: 0 6px 0 #A93834, 0 12px 20px rgba(217, 83, 79, 0.24);
   animation: pulse 1.2s infinite;
 }
 
@@ -214,7 +214,8 @@ body {
   background: var(--card-bg);
   border-radius: 24px;
   padding: 22px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8px 24px rgba(74, 48, 24, 0.06);
+  border: 1px solid #EFE4D4;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -234,7 +235,7 @@ body {
 
 .pass-badge {
   background: var(--success-bg);
-  color: #15803D;
+  color: var(--success);
   font-weight: 800;
   font-size: 13px;
   padding: 6px 12px;
@@ -242,8 +243,8 @@ body {
 }
 
 .retry-badge {
-  background: #FEF3C7;
-  color: #B45309;
+  background: #FDEAC9;
+  color: #9C5714;
   font-weight: 800;
   font-size: 13px;
   padding: 6px 12px;
@@ -254,15 +255,16 @@ body {
   font-family: 'Nunito', sans-serif;
   font-weight: 900;
   font-size: 18px;
-  color: var(--primary);
+  color: var(--primary-dark);
 }
 
 .spoken-box {
-  background: #F8F9FC;
+  background: #FAF6F0;
   padding: 12px 16px;
   border-radius: 14px;
   font-size: 14px;
   color: var(--text-sub);
+  border: 1px solid #EFE4D4;
 }
 
 .spoken-box strong {
@@ -282,7 +284,7 @@ body {
 .native-label {
   font-size: 12px;
   font-weight: 800;
-  color: var(--primary);
+  color: var(--primary-dark);
   margin-bottom: 6px;
   display: flex;
   justify-content: space-between;
@@ -314,16 +316,17 @@ body {
 }
 
 .btn-save {
-  background: #1E1E24;
-  color: white;
+  background: #3A291E;
+  color: #FFFDF9;
 }
 
 .btn-save.saved {
   background: var(--success);
+  color: #FFFFFF;
 }
 
 .btn-next {
-  background: #F1F2F7;
+  background: #EFE7DA;
   color: var(--text-main);
 }
 
@@ -341,12 +344,13 @@ body {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4px 14px rgba(74, 48, 24, 0.04);
+  border: 1px solid #EFE4D4;
 }
 
 .item-number {
   background: var(--primary);
-  color: white;
+  color: #FFFDF9;
   font-family: 'Nunito', sans-serif;
   font-weight: 900;
   font-size: 14px;
@@ -379,6 +383,7 @@ body {
 
 .speak-mini-btn {
   background: var(--primary-soft);
+  color: var(--primary-dark);
   border: none;
   border-radius: 12px;
   width: 36px;
@@ -395,6 +400,7 @@ body {
   font-size: 15px;
   line-height: 1.6;
 }
+
 /* 앞/뒤 이동 버튼 */
 .nav-arrow-row {
   display: flex;
@@ -405,7 +411,7 @@ body {
   flex: 1;
   background: var(--card-bg);
   color: var(--text-main);
-  border: 1px solid #E4E6EF;
+  border: 1px solid #E5D7C3;
   border-radius: 14px;
   padding: 10px 14px;
   font-size: 13px;
@@ -415,9 +421,9 @@ body {
 }
 
 .arrow-btn:hover {
-  background: #FAF9FF;
-  border-color: var(--primary-soft);
-  color: var(--primary);
+  background: #FAF4EB;
+  border-color: var(--primary);
+  color: var(--primary-dark);
 }
 
 .arrow-btn:active {
@@ -432,8 +438,8 @@ body {
 }
 
 .delete-mini-btn {
-  background: #FEE2E2;
-  color: #DC2626;
+  background: #FDE5E2;
+  color: #C0392B;
   border: none;
   border-radius: 12px;
   width: 36px;
@@ -449,7 +455,7 @@ body {
   display: inline-block;
   margin-left: 6px;
   background: var(--primary-soft);
-  color: var(--primary);
+  color: var(--primary-dark);
   font-size: 11px;
   font-weight: 800;
   padding: 2px 7px;
@@ -461,7 +467,8 @@ body {
   background: var(--card-bg);
   border-radius: 24px;
   padding: 20px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  box-shadow: 0 8px 24px rgba(74, 48, 24, 0.05);
+  border: 1px solid #EFE4D4;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -495,7 +502,8 @@ body {
   width: 100%;
   padding: 11px 13px;
   border-radius: 12px;
-  border: 1.5px solid #E5E7EB;
+  border: 1.5px solid #E5D7C3;
+  background: #FFFDF9;
   font-size: 14px;
   color: var(--text-main);
   outline: none;
@@ -508,7 +516,7 @@ body {
 .add-submit-btn {
   width: 100%;
   background: var(--primary);
-  color: #FFFFFF;
+  color: #FFFDF9;
   border: none;
   border-radius: 14px;
   padding: 13px;
@@ -524,6 +532,7 @@ body {
   color: var(--text-sub);
   margin-top: 4px;
 }
+
 /* 긴 문장이나 단어가 화면 가로 폭을 늘리지 못하게 고정 */
 .quiz-card,
 .result-card,
