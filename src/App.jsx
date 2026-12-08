@@ -582,7 +582,8 @@ const speakEnglish = (text) => {
     />
     <circle cx="8.2" cy="10.8" r="1.1" fill="#4C3BCF" />
   </svg>
-</div> 붕어빵보카</div>
+  </div>
+<span>붕어빵보카</span> </div>
           <div className="progress-badge">
             {safeIndex + 1} / {allSentences.length}문장
           </div>
