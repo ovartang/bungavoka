@@ -1,15 +1,36 @@
+:root {
+  --bg-page: #FAF6F0;
+  --bg-surface: #FFFDF9;
+  --bg-muted: #F2E8D8;
+  --border: #E5D5BE;
+  --text-main: #3D2B1F;
+  --text-h: #2E1F14;
+  --accent: #C87D32;
+  --accent-dark: #9E5A1B;
+  --accent-bg: #FBEAD6;
+  --accent-border: #D9A066;
+  --social-bg: #F5ECE0;
+  --shadow: 0 6px 18px rgba(158, 90, 27, 0.12);
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-main);
+}
+
 .counter {
   font-size: 16px;
   padding: 5px 10px;
   border-radius: 5px;
-  color: var(--accent);
+  color: var(--accent-dark);
   background: var(--accent-bg);
   border: 2px solid transparent;
-  transition: border-color 0.3s;
+  transition: border-color 0.3s, background-color 0.3s;
   margin-bottom: 24px;
 
   &:hover {
     border-color: var(--accent-border);
+    background: #F6DFC2;
   }
   &:focus-visible {
     outline: 2px solid var(--accent);
@@ -63,6 +84,7 @@
   place-content: center;
   place-items: center;
   flex-grow: 1;
+  background-color: var(--bg-page);
 
   @media (max-width: 1024px) {
     padding: 32px 20px 24px;
@@ -72,6 +94,7 @@
 
 #next-steps {
   display: flex;
+  background-color: var(--bg-surface);
   border-top: 1px solid var(--border);
   text-align: left;
 
@@ -120,15 +143,17 @@
     font-size: 16px;
     border-radius: 6px;
     background: var(--social-bg);
+    border: 1px solid var(--border);
     display: flex;
     padding: 6px 12px;
     align-items: center;
     gap: 8px;
     text-decoration: none;
-    transition: box-shadow 0.3s;
+    transition: box-shadow 0.3s, background-color 0.2s;
 
     &:hover {
       box-shadow: var(--shadow);
+      background: var(--bg-muted);
     }
     .button-icon {
       height: 18px;
@@ -155,6 +180,7 @@
 
 #spacer {
   height: 88px;
+  background-color: var(--bg-page);
   border-top: 1px solid var(--border);
   @media (max-width: 1024px) {
     height: 48px;
